@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
@@ -7,9 +7,9 @@ import { AuthService } from '../../core/auth/auth.service';
   selector: 'app-login',
   imports: [FormsModule],
   templateUrl: './login.html',
-  styleUrl: '../auth.css'
 })
 export class LoginComponent implements OnInit {
+showPassword = signal<boolean>(false);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   isDarkMode = false;

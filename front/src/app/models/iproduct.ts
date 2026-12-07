@@ -1,6 +1,6 @@
 import { ApiResponse } from "./api-response";
 
-export interface Iproduct {
+export interface IProduct {
   _id: string;
   name: string;
   slug: string;
@@ -26,4 +26,4 @@ export interface ProductResponse<T> {
   limit: number;
 }
 
-export interface ProductDetailsResponse extends ApiResponse<Iproduct> {}
+export interface ProductDetailsResponse extends ApiResponse<IProduct> {}

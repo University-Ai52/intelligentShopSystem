@@ -1,43 +1,112 @@
-<div class="auth-page">
-    <div class="auth-info">
-        <div class="brand">
-            <div class="brand-icon">🛒</div><span>E-Commerce</span>
+<main class="min-h-screen bg-slate-50 text-slate-900 lg:grid lg:grid-cols-2">
+    <section
+        class="relative hidden min-h-screen overflow-hidden bg-gradient-to-br from-indigo-700 via-violet-700 to-fuchsia-700 p-12 text-white lg:flex lg:flex-col lg:justify-between xl:p-16">
+        <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-fuchsia-300/20 blur-3xl">
         </div>
-        <div class="info-content">
-            <h1>Create your <span>account</span></h1>
-            <p>Join E-Commerce to discover amazing products and the best deals.</p>
+        <div class="relative flex items-center gap-3 text-lg font-bold tracking-tight">
+            <span
+                class="grid h-11 w-11 place-items-center rounded-2xl bg-white/15 text-2xl shadow-lg ring-1 ring-white/20"
+                aria-hidden="true">🛒</span>
+            <span>E-Commerce</span>
         </div>
-        <div class="copyright">© 2026 E-Commerce. All rights reserved.</div>
-    </div>
-    <div class="auth-container">
-        <div class="auth-card">
-            <div class="tabs"><button type="button" (click)="goToLogin()">Login</button><button class="active"
-                    type="button">Sign Up</button></div>
-            <div class="form-container">
-                <div class="form-header">
-                    <h2>Create Account 🚀</h2>
-                    <p>Create your account to get started.</p>
-                </div>
-                <form (ngSubmit)="register()">
-                    <div class="input-group"><label>First Name</label><input type="text" [(ngModel)]="registerData.firstName"
-                            name="firstName" placeholder="Enter your first name" required /></div>
-                    <div class="input-group"><label>Last Name</label><input type="text" [(ngModel)]="registerData.lastName"
-                            name="lastName" placeholder="Enter your last name" required /></div>
-                    <div class="input-group"><label>Email</label><input type="email" [(ngModel)]="registerData.email"
-                            name="email" placeholder="Enter your email" required /></div>
-                    <div class="input-group"><label>Password</label><input type="password"
-                            [(ngModel)]="registerData.password" name="password" placeholder="Create a password" required
-                            minlength="6" /></div>
-                    <div class="input-group"><label>Confirm Password</label><input type="password"
-                            [(ngModel)]="registerData.confirmPassword" name="confirmPassword"
-                            placeholder="Confirm your password" required /></div>@if (errorMessage) { <div
-                        class="error-message">{{ errorMessage }}</div> } @if (successMessage) { <div
-                        class="success-message">{{ successMessage }}</div> }<button class="submit-btn" type="submit"
-                        [disabled]="loading">{{ loading ? 'Creating account...' : 'Create Account' }}</button>
-                </form>
-                <div class="switch-text">Already have an account? <button type="button"
-                        (click)="goToLogin()">Login</button></div>
+        <div class="relative max-w-lg">
+            <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-violet-200">A better way to shop</p>
+            <h1 class="text-5xl font-bold leading-tight tracking-tight xl:text-6xl">Create your <span
+                    class="text-violet-200">account</span></h1>
+            <p class="mt-6 max-w-md text-lg leading-8 text-violet-100">Join E-Commerce to discover amazing products and
+                the best deals.</p>
+        </div>
+        <p class="relative text-sm text-violet-200">© 2026 E-Commerce. All rights reserved.</p>
+    </section>
+
+    <section class="flex min-h-screen items-center justify-center px-5 py-10 sm:px-8 lg:px-12">
+        <div class="w-full max-w-lg">
+            <div class="mb-8 flex items-center gap-3 font-bold tracking-tight text-slate-900 lg:hidden">
+                <span
+                    class="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-xl text-white shadow-md shadow-indigo-200"
+                    aria-hidden="true">🛒</span>
+                <span>E-Commerce</span>
             </div>
+            <div class="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xl shadow-slate-200/60">
+                <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1.5" role="group" aria-label="Account options">
+                    <button
+                        class="rounded-xl px-4 py-3 text-sm font-semibold text-slate-500 transition hover:bg-white hover:text-slate-900"
+                        type="button" (click)="goToLogin()">Login</button>
+                    <button class="rounded-xl bg-white px-4 py-3 text-sm font-semibold text-indigo-700 shadow-sm"
+                        type="button" aria-current="page">Sign Up</button>
+                </div>
+                <div class="px-6 py-8 sm:px-10 sm:py-10">
+                    <div class="mb-8">
+                        <div class="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-indigo-50 text-2xl"
+                            aria-hidden="true">🚀</div>
+                        <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Create Account</h2>
+                        <p class="mt-2 text-sm leading-6 text-slate-500">Create your account to get started.</p>
+                    </div>
+                    <form class="space-y-5" (ngSubmit)="register()">
+                        <div class="grid gap-5 sm:grid-cols-2">
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-slate-700" for="firstName">First
+                                    Name</label>
+                                <input
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                                    id="firstName" type="text" [(ngModel)]="registerData.firstName" name="firstName"
+                                    placeholder="Enter your first name" autocomplete="given-name" required />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-slate-700" for="lastName">Last
+                                    Name</label>
+                                <input
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                                    id="lastName" type="text" [(ngModel)]="registerData.lastName" name="lastName"
+                                    placeholder="Enter your last name" autocomplete="family-name" required />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-slate-700" for="email">Email</label>
+                            <input
+                                class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                                id="email" type="email" [(ngModel)]="registerData.email" name="email"
+                                placeholder="Enter your email" autocomplete="email" required />
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-slate-700" for="password">Password</label>
+                            <input
+                                class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                                id="password" type="password" [(ngModel)]="registerData.password" name="password"
+                                placeholder="Create a password" autocomplete="new-password" minlength="6" required />
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-slate-700" for="confirmPassword">Confirm
+                                Password</label>
+                            <input
+                                class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                                id="confirmPassword" type="password" [(ngModel)]="registerData.confirmPassword"
+                                name="confirmPassword" placeholder="Confirm your password" autocomplete="new-password"
+                                required />
+                        </div>
+                        @if (errorMessage) {
+                        <div class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+                            role="alert">{{ errorMessage }}</div>
+                        }
+                        @if (successMessage) {
+                        <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700"
+                            role="status">{{ successMessage }}</div>
+                        }
+                        <button
+                            class="w-full rounded-xl bg-indigo-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:opacity-60"
+                            type="submit" [disabled]="loading">
+                            {{ loading ? 'Creating account...' : 'Create Account' }}
+                        </button>
+                    </form>
+                    <p class="mt-7 text-center text-sm text-slate-500">
+                        Already have an account?
+                        <button class="ml-1 font-semibold text-indigo-600 transition hover:text-indigo-800"
+                            type="button" (click)="goToLogin()">Login</button>
+                    </p>
+                </div>
+            </div>
+            <p class="mt-6 text-center text-xs text-slate-400 lg:hidden">© 2026 E-Commerce. All rights reserved.</p>
         </div>
-    </div>
-</div>
+    </section>
+</main>

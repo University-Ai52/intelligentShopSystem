@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ProductService } from '../../../services/product-service';
-import { Iproduct } from '../../../models/iproduct';
+import { IProduct } from '../../../models/iProduct';
 
 @Component({
   selector: 'app-product-details',
@@ -13,7 +13,7 @@ export class ProductDetails implements OnInit {
   productService = inject(ProductService);
   route = inject(ActivatedRoute);
 
-  product!: Iproduct;
+  product!: IProduct;
 
   async ngOnInit() {
     const slug = this.route.snapshot.paramMap.get('slug');

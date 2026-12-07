@@ -6,8 +6,7 @@ import { AuthService } from '../../core/auth/auth.service';
 @Component({
   selector: 'app-register',
   imports: [FormsModule],
-  templateUrl: './register.html',
-  styleUrl: '../auth.css'
+  templateUrl: './register.html'
 })
 export class RegisterComponent {
   private readonly authService = inject(AuthService);

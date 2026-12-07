@@ -1,18 +1,18 @@
 <main class="max-w-[1180px] mx-auto px-5">
 
-  <!-- ================= PAGE TITLE ================= -->
+ 
   <section class="pt-8 pb-5 border-b border-[#C9C6BA]">
     <h1 class="f-serif text-[34px] md:text-[42px] font-bold leading-tight text-[#141414]">Shopping Cart &amp; Checkout Process</h1>
     <p class="text-[13.5px] text-[#55524A] mt-2">Review your items and complete your order seamlessly</p>
   </section>
 
-  <!-- ================= CHECKOUT LAYOUT ================= -->
+
   <div class="mt-8 pb-20 grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-10 items-start">
 
-    <!-- ============ LEFT COLUMN ============ -->
+
     <div>
 
-      <!-- 1. ORDER ITEMS -->
+    
       <section>
         <h2 class="f-mono text-[15px] font-bold tracking-[0.08em] text-[#141414]">1.&nbsp; ORDER ITEMS ({{ itemCount }} ITEMS)</h2>
 
@@ -41,7 +41,6 @@
         </div>
       </section>
 
-      <!-- 2. SHIPPING & DELIVERY ADDRESS -->
       <section class="mt-10">
         <div class="pb-3 border-b border-[#C9C6BA]">
           <h2 class="f-mono text-[15px] font-bold tracking-[0.08em] text-[#141414]">2.&nbsp; SHIPPING &amp; DELIVERY ADDRESS</h2>
@@ -76,28 +75,24 @@
         </form>
       </section>
 
-      <!-- 3. PAYMENT METHOD -->
       <section class="mt-10">
         <div class="pb-3 border-b border-[#C9C6BA]">
           <h2 class="f-mono text-[15px] font-bold tracking-[0.08em] text-[#141414]">3.&nbsp; PAYMENT METHOD</h2>
         </div>
 
         <div class="mt-6 space-y-4">
-          <!-- Option 1 (selected) -->
           <label class="flex items-center gap-3 cursor-pointer select-none w-fit">
             <input type="radio" name="payment" class="peer sr-only" checked />
             <span class="hidden peer-checked:inline f-mono text-[13.5px] font-bold text-[#141414]">[●]</span>
             <span class="inline peer-checked:hidden f-mono text-[13.5px] font-bold text-[#55524A]">[O]</span>
             <span class="text-[13.5px] text-[#242424]">Credit / Debit Card (Visa, MasterCard)</span>
           </label>
-          <!-- Option 2 -->
           <label class="flex items-center gap-3 cursor-pointer select-none w-fit">
             <input type="radio" name="payment" class="peer sr-only" />
             <span class="hidden peer-checked:inline f-mono text-[13.5px] font-bold text-[#141414]">[●]</span>
             <span class="inline peer-checked:hidden f-mono text-[13.5px] font-bold text-[#55524A]">[O]</span>
             <span class="text-[13.5px] text-[#242424]">Cash on Delivery (COD)</span>
           </label>
-          <!-- Option 3 -->
           <label class="flex items-center gap-3 cursor-pointer select-none w-fit">
             <input type="radio" name="payment" class="peer sr-only" />
             <span class="hidden peer-checked:inline f-mono text-[13.5px] font-bold text-[#141414]">[●]</span>
@@ -109,7 +104,6 @@
 
     </div>
 
-    <!-- ============ RIGHT COLUMN : ORDER SUMMARY ============ -->
     <aside class="bg-[#141414] text-white px-6 py-6 lg:sticky lg:top-[80px]">
       <h2 class="f-mono text-[17px] font-bold tracking-[0.1em] pb-4 border-b border-[#3A3A3A]">ORDER SUMMARY</h2>
 
@@ -132,20 +126,17 @@
         </div>
       </div>
 
-      <!-- Total -->
       <div class="mt-7 pt-5 border-t border-[#3A3A3A] flex items-center justify-between">
         <span class="text-[14px] font-medium text-white">TOTAL DUE</span>
         <span class="f-mono text-[26px] font-bold text-[#2F63F5]">${{ total.toFixed(2) }}</span>
       </div>
 
-      <!-- Promo -->
       <div class="mt-5 flex gap-3">
         <input type="text" value="Promo: DEPI2026" readonly
           class="flex-1 min-w-0 bg-[#1C1C1C] border border-[#3A3A3A] px-3 py-[9px] f-mono text-[12px] text-[#BDBDBD] focus:outline-none focus:border-[#2952E3] transition-colors" />
         <span class="flex items-center bg-[#1C1C1C] border border-[#3A3A3A] px-3 f-mono text-[11px] font-bold tracking-[0.08em] text-[#28A745] whitespace-nowrap">APPLIED ✓</span>
       </div>
 
-      <!-- Pay Button -->
       <button class="mt-5 w-full bg-[#2952E3] hover:bg-[#1E40C9] transition-colors f-mono text-[13px] font-bold tracking-[0.12em] text-white py-[14px]">
         CONFIRM &amp; PAY NOW →
       </button>

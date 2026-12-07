@@ -3,11 +3,7 @@
 
   
     <div class="flex-1 flex justify-start">
-      <a href="#" class="flex items-center gap-2 shrink-0">
-        <span class="text-[25px] font-extrabold tracking-[-0.03em] text-[#141414] leading-none">
-          ibuy
-        </span>
-      </a>
+      <a [routerLink]="links.find(l => l.label === 'Home')?.href" class="text-[34px] font-extrabold leading-none tracking-tighter"><span class="text-[#2952E3] font-bold pe-[1px]">i</span>Buy</a>
     </div>
 
     
@@ -34,41 +30,22 @@
         />
       </div>
 
-      @if (isLoggedIn()) {
         <a
-          href="#"
-          class="text-[#2952E3] font-semibold hover:underline whitespace-nowrap"
+          [routerLink]="'/cart'"
+          class="text-[#2952E3] font-semibold cursor-pointer hover:underline whitespace-nowrap"
         >
           Cart <span class="font-normal">(2)</span>
         </a>
-      } @else {
         <a
-          href="#"
+          [routerLink]="'/admin'"
           class="text-[#242424] hover:text-[#2952E3] transition-colors"
         >
           Login
         </a>
-      }
+
 
     </div>
 
   </div>
 </header>
 
-<!-- <main class="max-w-[1200px] mx-auto px-5">
-
-  ================= HERO =================
-  <section class="mt-6 bg-[#141414] text-white px-8 md:px-12 py-10 md:py-12 flex flex-col md:flex-row items-center gap-10">
-    <div class="flex-1">
-      <p class="f-mono text-[11px] font-bold tracking-[0.18em] text-[#5B7BF7]">SMART OFFERS &amp; DISCOUNTS</p>
-      <h1 class="f-serif text-[38px] md:text-[46px] font-bold leading-[1.1] mt-3">The Studio Collection</h1>
-      <p class="text-[13.5px] text-[#BDBDBD] mt-4 max-w-[440px]">Save up to 20% on high-fidelity audio gear &amp; reference studio equipment.</p>
-      <a href="#" class="inline-block mt-7 bg-[#2952E3] hover:bg-[#1E40C9] transition-colors f-mono text-[11.5px] font-bold tracking-[0.14em] px-7 py-[13px]">EXPLORE OFFERS&nbsp;&nbsp;→</a>
-    </div>
-    <div class="w-full md:w-[400px] h-[190px] md:h-[215px] bg-[#1D1D1D] border border-[#2B2B2B] flex items-center justify-center shrink-0">
-      <svg class="w-[110px] h-[110px] fill-[#050505]"><use href="#i-headphones"/></svg>
-    </div>
-  </section>
-
-  
-</main> -->

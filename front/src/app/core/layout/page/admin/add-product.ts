@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { Iproduct } from "../../../../models/iproduct";
+import { IProduct } from "../../../../models/iProduct";
 import { ProductService } from "../../../../services/product-service";
 import { ProductForm } from "../../../../features/products/product-form/product-from";
 
@@ -14,11 +14,11 @@ export class AddProduct {
   constructor(private productService: ProductService) {}
 
   async addProduct(
-    product: Omit<Iproduct, '_id' | 'createdAt' | 'updatedAt'>
+    product: Omit<IProduct, '_id' | 'createdAt' | 'updatedAt'>
   ) {
     try {
 
-      const result = await this.productService.addProduct(product as Iproduct);
+      const result = await this.productService.addProduct(product as IProduct);
 
       console.log('Product added successfully');
       console.log(result);

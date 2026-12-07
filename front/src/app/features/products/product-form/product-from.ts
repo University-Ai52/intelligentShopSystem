@@ -1,6 +1,6 @@
 import { Component, effect, input, output, signal } from '@angular/core';
 
-import { Iproduct } from '../../../models/iproduct';
+import { IProduct } from '../../../models/iProduct';
 
 import { form, FormField, min, minLength, required, submit } from '@angular/forms/signals';
 
@@ -44,9 +44,9 @@ export class ProductForm {
     isFeatured: false
   });
 
-  product = input<Omit<Iproduct, '_id' | 'createdAt' | 'updatedAt'>>();
+  product = input<Omit<IProduct, '_id' | 'createdAt' | 'updatedAt'>>();
 
-  productSubmit = output<Omit<Iproduct, '_id' | 'createdAt' | 'updatedAt'>>();
+  productSubmit = output<Omit<IProduct, '_id' | 'createdAt' | 'updatedAt'>>();
 
   productForm = form(this.productModel, schema => {
 

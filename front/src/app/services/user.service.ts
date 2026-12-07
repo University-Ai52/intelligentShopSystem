@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { IUser } from '../models/iuser';
-
+import { environment } from '../../environments/environment';
 @Injectable({
   providedIn: 'root'
 })
 export class UserService {
-  private readonly apiUrl = 'http://localhost:3000/api/v1/auth';
+  private readonly apiUrl = `${environment.apiUrl}/auth`;
 
   async me(): Promise<IUser> {
     const token = localStorage.getItem('accessToken');

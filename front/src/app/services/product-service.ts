@@ -1,20 +1,30 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { inject, Injectable, signal } from '@angular/core';
+import { HttpClient, httpResource } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import {Iproduct,ProductResponse,ProductDetailsResponse} from '../models/iproduct';
+import { IProduct, ProductDetailsResponse, ProductResponse } from '../models/iProduct';
+import { environment } from '../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
 
-  private apiUrl = 'http://localhost:3000/api/v1/products';
+  private apiUrl = `${environment.apiUrl}/products`;
+  http = inject(HttpClient);
+  // async getProducts(): Promise<ProductResponse<IProduct>> {
+  //   return await firstValueFrom(
+  //     this.http.get<ProductResponse<IProduct>>(this.apiUrl)
+  //   );
+  // }
+  id = signal<string>('');
+  getProducts= httpResource<ProductResponse<IProduct>>(() => this.apiUrl);
+  getProductById= httpResource<ProductDetailsResponse>(() => `${this.apiUrl}/${this.id()}`);
 
-  constructor(private http: HttpClient) {}
-
-  async getProducts(): Promise<ProductResponse<Iproduct>> {
+  async getBestProducts(limit = 8): Promise<ProductResponse<IProduct>> {
     return await firstValueFrom(
-      this.http.get<ProductResponse<Iproduct>>(this.apiUrl)
+      this.http.get<ProductResponse<IProduct>>(
+        `${this.apiUrl}?sort=-rating&limit=${limit}`
+      )
     );
   }
 
@@ -26,9 +36,9 @@ export class ProductService {
     );
   }
 
-  async addProduct(product: Iproduct): Promise<Iproduct> {
+  async addProduct(product: IProduct): Promise<IProduct> {
     return await firstValueFrom(
-      this.http.post<Iproduct>(
+      this.http.post<IProduct>(
         `${this.apiUrl}/admin`,
         product
       )
@@ -37,10 +47,10 @@ export class ProductService {
 
   async updateProduct(
     slug: string,
-    product: Iproduct
-  ): Promise<Iproduct> {
+    product: IProduct
+  ): Promise<IProduct> {
     return await firstValueFrom(
-      this.http.put<Iproduct>(
+      this.http.put<IProduct>(
         `${this.apiUrl}/admin/${slug}`,
         product
       )

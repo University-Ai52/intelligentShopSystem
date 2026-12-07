@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { CartResponse } from '../models/cart-response';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CartServices {
-  private readonly apiUrl = 'http://localhost:3000/api/v1/cart';
+  private readonly CartApiUrl = `${environment.apiUrl}/cart`;
 
   private getHeaders(): Record<string, string> {
     const token = localStorage.getItem('accessToken');
@@ -14,9 +15,9 @@ export class CartServices {
       ...(token ? { Authorization: `Bearer ${token}` } : {})
     };
   }
-
+// you should rewrite this is code 
   async getCart(): Promise<CartResponse> {
-    const response = await fetch(this.apiUrl, {
+    const response = await fetch(this.CartApiUrl, {
       method: 'GET',
       headers: this.getHeaders()
     });
@@ -30,7 +31,7 @@ export class CartServices {
   }
 
   async addItem(productId: string, quantity: number): Promise<CartResponse> {
-    const response = await fetch(`${this.apiUrl}/items`, {
+    const response = await fetch(`${this.CartApiUrl}/items`, {
       method: 'POST',
       headers: this.getHeaders(),
       body: JSON.stringify({ productId, quantity })
@@ -45,7 +46,7 @@ export class CartServices {
   }
 
   async updateItem(productId: string, quantity: number): Promise<CartResponse> {
-    const response = await fetch(`${this.apiUrl}/items/${productId}`, {
+    const response = await fetch(`${this.CartApiUrl}/items/${productId}`, {
       method: 'PATCH',
       headers: this.getHeaders(),
       body: JSON.stringify({ quantity })
@@ -60,7 +61,7 @@ export class CartServices {
   }
 
   async removeItem(productId: string): Promise<{ success: boolean; data?: string; message?: string }> {
-    const response = await fetch(`${this.apiUrl}/items/${productId}`, {
+    const response = await fetch(`${this.CartApiUrl}/items/${productId}`, {
       method: 'DELETE',
       headers: this.getHeaders()
     });
@@ -74,7 +75,7 @@ export class CartServices {
   }
 
   async clearCart(): Promise<{ success: boolean; message: string }> {
-    const response = await fetch(this.apiUrl, {
+    const response = await fetch(this.CartApiUrl, {
       method: 'DELETE',
       headers: this.getHeaders()
     });

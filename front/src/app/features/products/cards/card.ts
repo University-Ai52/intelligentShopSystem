@@ -2,7 +2,7 @@ import { Component, Input, inject, output } from '@angular/core';
 
 import { Router } from '@angular/router';
 
-import { Iproduct } from '../../../models/iproduct';
+import { IProduct } from '../../../models/iProduct';
 
 @Component({
   selector: 'app-card',
@@ -12,7 +12,7 @@ import { Iproduct } from '../../../models/iproduct';
 })
 export class CardComponent {
 
-  @Input() product!: Iproduct;
+  @Input() product!: IProduct;
 
   router = inject(Router);
 

@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from "@angular/core";
 import { ProductService } from "../../../../services/product-service";
 import { CardComponent } from "../../../../features/products/cards/card";
-import { Iproduct } from "../../../../models/iproduct";
+import { IProduct } from "../../../../models/iProduct";
 
 @Component({
   selector: 'app-products',
@@ -13,7 +13,7 @@ export class product implements OnInit {
 
   productService = inject(ProductService);
 
-products: Iproduct[] = [
+products: IProduct[] | undefined = [
   {
     _id: '1',
     name: 'Nike Shoes',
@@ -36,8 +36,8 @@ products: Iproduct[] = [
 
   async ngOnInit() {
     try {
-      const result = await this.productService.getProducts();
-      this.products = result.data;
+      const result = await this.productService.getProducts;
+      this.products = result.value()?.data;
     } catch (error) {
       console.log(error);
     }
@@ -47,7 +47,7 @@ async deleteProduct(slug: string) {
   try {
     await this.productService.deleteProduct(slug);
 
-    this.products = this.products.filter(
+    this.products = this.products?.filter(
       product => product.slug !== slug
     );
 
