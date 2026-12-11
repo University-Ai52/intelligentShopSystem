@@ -1,4 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, resource } from '@angular/core';
+import { AuthService } from '../../auth/auth.service';
+import { CartServices } from '../../../services/cart-services';
+import { Router } from '@angular/router';
+import { ProductService } from '../../../services/product-service';
+import { IProduct } from '../../../models/iProduct';
+import { from } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [],
@@ -6,31 +13,19 @@ import { Component } from '@angular/core';
   styleUrl: './recommendation.css',
   templateUrl: './recommendation.html',
 })
-export class Recommendation {
-  products = [
-    {
-      _id: '1',
-      name: 'Nike Shoes',
-      price: 99.99,
-      image: 'https://via.placeholder.com/150',
-    },
-    {
-      _id: '2',
-      name: 'Adidas Shoes',
-      price: 89.99,
-      image: 'https://via.placeholder.com/150',
-    },
-    {
-      _id: '3',
-      name: 'Puma Shoes',
-      price: 79.99,
-      image: 'https://via.placeholder.com/150',
-    },
-    {
-      _id: '4',
-      name: 'Reebok Shoes',
-      price: 69.99,
-      image: 'https://via.placeholder.com/150',
-    }
-  ];
+export class Recommendation implements OnInit {
+  ngOnInit(): void {
+    this.productService.inStock.set(true);
+  }
+
+  auth = inject(AuthService)
+  cart = inject(CartServices)
+  productService = inject(ProductService)
+  products = this.productService.getProducts;
+  router = inject(Router)
+  
+
+  // isloggedIn = true; 
+  // // i want make redirect to cart page if the user not login in redirect for sign up
+
 }

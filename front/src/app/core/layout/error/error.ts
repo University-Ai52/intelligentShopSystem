@@ -7,8 +7,4 @@ import { RouterLink } from '@angular/router';
   styleUrl: './error.css',
   templateUrl: './error.html',
 })
-export class Error {
-
-router = inject(RouterLink);
-
-}
+export class Error {}

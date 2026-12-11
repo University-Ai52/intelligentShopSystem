@@ -9,24 +9,45 @@
     <form class="space-y-5" (submit)="$event.preventDefault()">
       <div class="field">
         <label for="login-email" class="mb-2 block text-sm font-medium text-slate-700">Email</label>
-        <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@work.com"
+        <input id="login-email" [(ngModel)]="loginData.email" name="email" type="email" autocomplete="email"
+          placeholder="you@work.com" [class.text-red-500]="hasLoginError()" [class.border-red-500]="hasLoginError()"
+          [class.placeholder-red-400]="hasLoginError()"
+          [style.border-color]="hasLoginError() ? '#ef4444' : null"
+          [style.color]="hasLoginError() ? '#ef4444' : null"
+          [style.--tw-ring-color]="hasLoginError() ? '#fee2e2' : null"
           class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2952e3] focus:ring-4 focus:ring-blue-100">
+        @if (emailError()) {
+        <span class="text-red-500">{{emailError()}}</span>
+        }
       </div>
       <div class="field">
         <label for="login-password" class="mb-2 block text-sm font-medium text-slate-700">Password</label>
         <div class="relative">
-          <input id="login-password" name="password" [type]="showPassword() ? 'text' : 'password'"
-            autocomplete="current-password" placeholder="••••••••••"
-            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 pr-16 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2952e3] focus:ring-4 focus:ring-blue-100">
+          <input id="login-password" [(ngModel)]="loginData.password" name="password"
+            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 pr-16 text-sm  outline-none transition placeholder:text-slate-400 focus:border-[#2952e3] focus:ring-4 focus:ring-blue-100"
+            [type]="showPassword() ? 'text' : 'password'" autocomplete="current-password" placeholder="••••••••••"
+            [class.text-red-500]="hasLoginError()" [class.border-red-500]="hasLoginError()"
+            [class.placeholder-red-400]="hasLoginError()"
+            [style.border-color]="hasLoginError() ? '#ef4444' : null"
+            [style.color]="hasLoginError() ? '#ef4444' : null"
+            [style.--tw-ring-color]="hasLoginError() ? '#fee2e2' : null">
+          @if (passwordError()) {
+          <span class="text-red-500">{{passwordError()}}</span>
+          }
           <button type="button"
             class="absolute inset-y-0 right-3 my-auto h-fit text-sm font-medium text-[#2952e3] hover:text-blue-800 focus:outline-none focus:underline"
             [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
             (click)="showPassword.set(!showPassword())">{{ showPassword() ? 'Hide' : 'Show' }}</button>
         </div>
       </div>
+      @if (errorMessage()) {
+      <div>
+        <span class="text-red-500">{{errorMessage()}}</span>
+      </div>
+      }
       <button type="submit"
         class="btn btn-signal w100 w-full rounded-lg py-3 font-semibold shadow-sm transition hover:brightness-95 focus:outline-none focus:ring-4 focus:ring-blue-200"
-        data-tag="Signal — primary CTA" data-tagc="signal">Sign in</button>
+        data-tag="Signal — primary CTA" data-tagc="signal" (click)="login()">Sign in</button>
     </form>
 
     <div class="lrow mt-6 flex items-center justify-center gap-1 text-sm text-slate-600"><span>New here?</span><button

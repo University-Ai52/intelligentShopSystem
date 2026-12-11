@@ -1,12 +1,17 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { CartResponse } from '../models/cart-response';
 import { environment } from '../../environments/environment';
+import { AuthService } from '../core/auth/auth.service';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CartServices {
   private readonly CartApiUrl = `${environment.apiUrl}/cart`;
+  auth= inject(AuthService);
+  router = inject(Router);
+
 
   private getHeaders(): Record<string, string> {
     const token = localStorage.getItem('accessToken');
@@ -86,6 +91,15 @@ export class CartServices {
     }
 
     return data;
+  }
+
+   async addToCart(productId: string) {
+    if (this.auth.isAuthenticated()) {
+      await this.addItem(productId, 1);
+      this.router.navigate(['/cart'])
+    }
+    else
+      this.router.navigate(['/login'])
   }
 }
 

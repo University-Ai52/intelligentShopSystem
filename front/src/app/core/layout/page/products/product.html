@@ -7,13 +7,26 @@
   </div>
 
   <div class="products-grid">
+    @if(products.isLoading()){
+      <p>Loading products...</p>
+    }
+    @else if (products.hasValue()) {
 
- @for (product of products; track product._id) {
-  <app-card
-    [product]="product"
-    (productDelete)="deleteProduct($event)">
-  </app-card>
-}
+      @for (product of products.value().data; track product._id) {
+       <app-card
+         [product]="product">
+       </app-card>
+      } @empty {
+        <div class='w-full h-[200px] flex items-center justify-center text-[#55524A] text-[14px]'>
+          <p class="text-center">No products available.</p>
+        </div>
+      }
+  }
+  @else {
+    <div class='w-full h-[200px] flex items-center justify-center text-[#55524A] text-[14px]'>
+      <p class="text-center">An error occurred while loading products.</p>
+    </div>
+  }
 
   </div>
 

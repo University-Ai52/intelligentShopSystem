@@ -24,6 +24,12 @@ const productSchema = new mongoose.Schema(
             required: true,
             min: 0,
         },
+        rating: {
+            type: Number,
+            max: 5,
+            min: 0,
+            default: 0,
+        },
         compareAtPrice: {
             type: Number,
             min: 0,
@@ -38,7 +44,6 @@ const productSchema = new mongoose.Schema(
             type: Number,
             required: true,
             min: 0,
-            default: 0,
         },
         images: [
             {

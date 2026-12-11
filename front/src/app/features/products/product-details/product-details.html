@@ -1,45 +1,97 @@
-<div class="product-details">
-
-  <div class="product-image">
-    <img [src]="product.images[0]" [alt]="product.name">
-  </div>
-
-  <div class="product-info">
-
-    <p class="category">PRODUCT</p>
-
-    <h1>{{ product.name }}</h1>
-
-    <p class="description">
-      {{ product.description }}
-    </p>
-
-    <p class="price">
-      {{ product.price }} EGP
-    </p>
-
-    @if (product.compareAtPrice) {
-      <p class="old-price">
-        {{ product.compareAtPrice }} EGP
-      </p>
-    }
-
-    <p>
-      <strong>SKU:</strong> {{ product.sku }}
-    </p>
-
-    <p>
-      <strong>Stock:</strong> {{ product.stock }}
-    </p>
-
-    @if (product.tags.length > 0) {
-      <div class="tags">
-        @for (tag of product.tags; track tag) {
-          <span>{{ tag }}</span>
+@if (product()) {
+  <main class="product-page">
+    <section class="product-gallery" aria-label="Product images">
+      <div class="main-image">
+        @if (product()!.images.length > 0) {
+          <img [src]="product()!.images[selectedImageIndex]" [alt]="product()!.name">
+        } @else {
+          <div class="image-placeholder" aria-label="No product image available">No image available</div>
         }
       </div>
-    }
 
-  </div>
+      @if (product()!.images.length > 1) {
+        <div class="thumbnail-list" aria-label="Choose a product image">
+          @for (image of product()!.images; track image; let index = $index) {
+            <button
+              class="thumbnail"
+              [class.is-selected]="selectedImageIndex === index"
+              type="button"
+              [attr.aria-label]="'Show product image ' + (index + 1)"
+              [attr.aria-pressed]="selectedImageIndex === index"
+              (click)="selectedImageIndex = index"
+            >
+              <img [src]="image" [alt]="product()!.name + ' view ' + (index + 1)">
+            </button>
+          }
+        </div>
+      }
+    </section>
 
-</div>
+    <section class="product-info" aria-labelledby="product-title">
+      <p class="eyebrow">{{ product()!.category || 'Product' }}</p>
+      <h1 id="product-title">{{ product()!.name }}</h1>
+
+      <div class="product-meta">
+        <span class="price">{{ product()!.price }} EGP</span>
+        @if (product()!.compareAtPrice) {
+          <span class="old-price">{{ product()!.compareAtPrice }} EGP</span>
+        }
+        <span class="meta-separator" aria-hidden="true"></span>
+        <span class="sku">SKU-{{ product()!.sku }}</span>
+        <span class="stock-indicator" [class.out-of-stock]="product()!.stock < 1">
+          <span class="stock-dot" aria-hidden="true"></span>
+          {{ product()!.stock > 0 ? 'In stock (' + product()!.stock + ' units)' : 'Out of stock' }}
+        </span>
+      </div>
+
+      <button
+        class="add-to-cart"
+        type="button"
+        [disabled]="product()!.stock < 1 || isAddingToCart"
+        (click)="cart.addToCart(product()!._id)"
+      >
+        {{ isAddingToCart ? 'Adding to cart...' : product()!.stock < 1 ? 'Out of stock' : 'Add to cart - ' + product()!.price + ' EGP' }}
+      </button>
+
+      @if (cartError) {
+        <p class="cart-error" role="alert">{{ cartError }}</p>
+      }
+
+      <p class="description">{{ product()!.description }}</p>
+
+      <section class="specifications" aria-labelledby="specifications-title">
+        <h2 id="specifications-title">Product specifications</h2>
+        <dl>
+          <div class="spec-row">
+            <dt>Product code</dt>
+            <dd>{{ product()!.sku }}</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Availability</dt>
+            <dd>{{ product()!.stock > 0 ? product()!.stock + ' available' : 'Currently unavailable' }}</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Category</dt>
+            <dd>{{ product()!.category.name }}</dd>
+          </div>
+          @if (product()!.rating !== undefined) {
+            <div class="spec-row">
+              <dt>Rating</dt>
+              <dd>{{ product()!.rating }} / 5</dd>
+            </div>
+          }
+          @if (product()!.tags.length > 0) {
+            <div class="spec-row">
+              <dt>Tags</dt>
+              <dd class="product-tags">
+                @for (tag of product()!.tags; track tag) {
+                  <span>{{ tag }}</span>
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
+    </section>
+  </main>
+}

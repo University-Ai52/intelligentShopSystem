@@ -1,9 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Service, signal } from '@angular/core';
 import { IUser } from '../models/iuser';
 import { environment } from '../../environments/environment';
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class UserService {
   private readonly apiUrl = `${environment.apiUrl}/auth`;
 
@@ -24,4 +22,19 @@ export class UserService {
 
     return data;
   }
+  currentUser = signal<IUser | null>(null);
+
+
+  async loadMe(): Promise<void> {
+    try {
+      this.currentUser.set(await this.me());
+    } catch {
+      this.currentUser.set(null);
+    }
+  }
+
+  clear(): void {
+    this.currentUser.set(null);
+  }
+
 }

@@ -10,6 +10,8 @@ import { OrderList } from './features/orders/order-list/order-list';
 import { Cart } from './features/cart/cart';
 import { product } from './core/layout/page/products/product';
 import { About } from './core/layout/page/about/about';
+import { Dashboard } from './core/layout/page/dashboard/dashboard';
+import { ProductDetails } from './features/products/product-details/product-details';
 
 export const routes: Routes = [
     {
@@ -20,16 +22,17 @@ export const routes: Routes = [
             { path: 'orders', component: OrderList },
             { path: 'login', component: LoginComponent },
             { path: 'register', component: RegisterComponent },
-            {path:"product",component:product},
+            { path: "product", component: product },
+            { path: 'product/:slug', component: ProductDetails },
             { path: 'cart', component: Cart }
         ]
     },
     {
         path: 'admin', component: Admin, canActivate: [authGuard], children: [
             { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-            { path: 'dashboard', component: Home },
-            { path: 'users', component: Home },
-            { path: 'products', component: Home },
+            { path: 'dashboard', component: Dashboard },
+            { path: 'users', component: Dashboard },
+            { path: 'products', component: Dashboard },
         ]
     },
     { path: '**', component: Error },

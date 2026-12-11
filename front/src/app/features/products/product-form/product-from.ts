@@ -3,6 +3,7 @@ import { Component, effect, input, output, signal } from '@angular/core';
 import { IProduct } from '../../../models/iProduct';
 
 import { form, FormField, min, minLength, required, submit } from '@angular/forms/signals';
+import { ICategory } from '../../../models/i-category';
 
 interface ProductFormModel {
   name: string;
@@ -12,7 +13,7 @@ interface ProductFormModel {
   sku: string;
   stock: number;
   images: string;
-  category: string;
+  category: ICategory;
   tags: string;
   description: string;
   isActive: boolean;
@@ -36,7 +37,7 @@ export class ProductForm {
     sku: '',
     stock: 0,
     images: '',
-    category: '',
+    category: {} as ICategory,
     tags: '',
     description: '',
     isActive: true,
@@ -86,12 +87,12 @@ export class ProductForm {
 
       if (product) {
 
-        this.productModel.set({
-          ...product,
-          compareAtPrice: product.compareAtPrice ?? 0,
-          images: product.images.join(', '),
-          tags: product.tags.join(', ')
-        });
+        // this.productModel.set({
+        //   ...product,
+        //   compareAtPrice: product.compareAtPrice ?? 0,
+        //   images: product.images.join(', '),
+        //   tags: product.tags.join(', ')
+        // });
 
       }});}
   showError(field: any) {
@@ -124,7 +125,7 @@ export class ProductForm {
 
       console.log(product);
 
-      this.productSubmit.emit(product);
+      // this.productSubmit.emit(product);
 
     });
 

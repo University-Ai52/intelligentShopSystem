@@ -17,8 +17,8 @@
         <h2 class="f-mono text-[15px] font-bold tracking-[0.08em] text-[#141414]">1.&nbsp; ORDER ITEMS ({{ itemCount }} ITEMS)</h2>
 
         <div class="mt-5 space-y-4">
-          @if (cart?.items?.length) {
-            @for (cartItem of cart?.items; track cartItem.product._id) {
+          @if (cart()?.items?.length) {
+            @for (cartItem of cart()?.items; track cartItem.product._id) {
               <article class="bg-[#DEDBD0] p-4 flex items-center gap-5">
                 <div class="w-[88px] h-[88px] bg-[#C9C5B8] flex items-center justify-center shrink-0 overflow-hidden">
                   <img [src]="cartItem.product.images?.[0] || 'https://placehold.co/88x88/DEDBD0/141414?text=Product'" [alt]="cartItem.product.name" class="w-full h-full object-cover" />
@@ -139,7 +139,8 @@
 
       <button class="mt-5 w-full bg-[#2952E3] hover:bg-[#1E40C9] transition-colors f-mono text-[13px] font-bold tracking-[0.12em] text-white py-[14px]">
         CONFIRM &amp; PAY NOW →
-      </button>
+        <!-- i should activate payment on this is button -->
+      </button> 
     </aside>
 
   </div>

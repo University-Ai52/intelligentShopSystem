@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { effect, inject, Injectable, signal } from '@angular/core';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { IProduct, ProductDetailsResponse, ProductResponse } from '../models/iProduct';
@@ -8,6 +8,14 @@ import { environment } from '../../environments/environment.development';
   providedIn: 'root'
 })
 export class ProductService {
+  constructor() {
+    effect(() => {
+      console.log('products:', this.getProducts.value()?.data);
+      console.log('error:', this.getProducts.error());
+      console.log('status:', this.getProducts.status());
+    });
+
+  }
 
   private apiUrl = `${environment.apiUrl}/products`;
   http = inject(HttpClient);
@@ -17,8 +25,27 @@ export class ProductService {
   //   );
   // }
   id = signal<string>('');
-  getProducts= httpResource<ProductResponse<IProduct>>(() => this.apiUrl);
-  getProductById= httpResource<ProductDetailsResponse>(() => `${this.apiUrl}/${this.id()}`);
+  inStock = signal<boolean | null>(null);
+
+  getProducts = httpResource<ProductResponse<IProduct>>(() => ({
+    url: this.apiUrl,
+    params: this.inStock() === null
+      ? undefined
+      : { inStock: this.inStock()! },
+  }));
+  // good if i want add more filters
+//   getProducts = httpResource<ProductResponse<IProduct>>(() => {
+//   const params: Record<string, string | number | boolean> = {
+//     page: this.page(),
+//   };
+
+//   if (this.inStock() !== null) params['inStock'] = this.inStock()!;
+//   if (this.category()) params['category'] = this.category();
+
+//   return { url: this.apiUrl, params };
+// });
+
+  getProductById = httpResource<ProductDetailsResponse>(() => `${this.apiUrl}/${this.id()}`);
 
   async getBestProducts(limit = 8): Promise<ProductResponse<IProduct>> {
     return await firstValueFrom(

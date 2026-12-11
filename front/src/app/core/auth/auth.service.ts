@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { Injectable, Service, inject } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 
 export interface LoginRequest { email: string; password: string; }
@@ -11,8 +11,7 @@ export interface AuthResponse {
   token?: string;
   [key: string]: unknown;
 }
-
-@Injectable({ providedIn: 'root' })
+@Service()
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = 'http://localhost:3000/api/v1/auth';
@@ -24,10 +23,10 @@ export class AuthService {
   }
 
   register(user: RegisterRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/signup`, user);
+    return this.http.post<AuthResponse>(`${this.apiUrl}/register`, user);
   }
 
-  isAuthenticated(): boolean { return Boolean(localStorage.getItem('accessToken')); }
+  isAuthenticated(): boolean { return Boolean(localStorage.getItem('accessToken')); }// you are allow any accessToken to make sign in 
   logout(): void {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');

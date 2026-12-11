@@ -50,16 +50,16 @@
     } @else {
       <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         @for (category of categoryResource.value()?.data ?? []; track category._id) {
-          <a [routerLink]="['/product']"
-            [attr.aria-label]="'Browse ' + category.name + ' products'"
-            class="group min-w-0 border border-[#D9D6CA] bg-[#F6F5EF] p-2.5 transition-colors hover:border-[#2952E3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2952E3]">
-            <div class="flex h-32 items-center justify-center overflow-hidden bg-[#DEDBD0] sm:h-40">
-              <span aria-hidden="true" class="f-mono text-[32px] font-bold uppercase text-[#2952E3]">{{ category.name.charAt(0) }}</span>
+          <a [routerLink]="['/product']" [queryParams]="{ category: category._id }"
+            class="group flex flex-col items-center gap-3 border border-[#D9D6CA] bg-[#F6F5EF] p-2.5 hover:bg-[#EDEBE1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2952E3]">
+            <div class="flex h-32 w-full items-center justify-center overflow-hidden bg-[#DEDBD0] sm:h-40">
+              @if (category.image) {
+                <img [src]="category.image" [alt]="category.name" loading="lazy" class="h-full w-full object-contain">
+              } @else {
+                <span class="f-mono text-[10px] font-bold tracking-[0.12em] text-[#6E6B60]">IMAGE COMING SOON</span>
+              }
             </div>
-            <div class="flex min-h-[72px] items-center justify-between gap-2 px-1 pt-3">
-              <h3 class="min-w-0 text-[12px] font-semibold leading-5 text-[#141414] sm:text-[14px]">{{ category.name }}</h3>
-              <span aria-hidden="true" class="shrink-0 text-[19px] text-[#2952E3] transition-transform group-hover:translate-x-1">→</span>
-            </div>
+            <h3 class="text-[13px] font-semibold text-[#141414]">{{ category.name }}</h3>
           </a>
         }
       </div>

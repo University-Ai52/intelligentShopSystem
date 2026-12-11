@@ -62,7 +62,7 @@
 
       <select
         id="category"
-        [formField]="productForm.category"
+        [formField]="productForm.category._id"
         [class.is-invalid]="showError(productForm.category())">
 
         <option value="">Select category</option>
