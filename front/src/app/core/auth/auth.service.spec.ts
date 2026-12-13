@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { AuthService } from './auth.service';
+import { authInterceptor } from './auth.interceptor';
 
 describe('AuthService', () => {
   let service: AuthService;
@@ -9,8 +11,11 @@ describe('AuthService', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [AuthService]
+      providers: [
+        AuthService,
+        provideHttpClient(withInterceptors([authInterceptor])),
+        provideHttpClientTesting()
+      ]
     });
 
     service = TestBed.inject(AuthService);
@@ -28,6 +33,7 @@ describe('AuthService', () => {
 
     expect(localStorage.getItem('accessToken')).toBe('token-123');
     expect(localStorage.getItem('refreshToken')).toBe('refresh-123');
+    expect(service.currentUser()?.email).toBe('john@example.com');
   });
 
   it('should register using firstName and lastName payload', () => {
@@ -42,5 +48,18 @@ describe('AuthService', () => {
       password: 'Password123!'
     });
     req.flush({ user: { email: 'john@example.com' }, accessToken: 'token-456', refreshToken: 'refresh-456' });
+  });
+
+  it('should reject a fake token when restoring an admin session', async () => {
+    localStorage.setItem('accessToken', 'forged-token');
+    const restoredUser = service.ensureSession();
+
+    const req = httpMock.expectOne('http://localhost:3000/api/v1/auth/me');
+    expect(req.request.headers.get('Authorization')).toBe('Bearer forged-token');
+    req.flush({ message: 'Invalid token' }, { status: 401, statusText: 'Unauthorized' });
+
+    expect(await restoredUser).toBeNull();
+    expect(service.isAuthenticated()).toBe(false);
+    expect(localStorage.getItem('accessToken')).toBeNull();
   });
 });

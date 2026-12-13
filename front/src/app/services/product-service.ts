@@ -1,12 +1,10 @@
-import { effect, inject, Injectable, signal } from '@angular/core';
+import { effect, inject, Injectable, Service, signal } from '@angular/core';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { IProduct, ProductDetailsResponse, ProductResponse } from '../models/iProduct';
 import { environment } from '../../environments/environment.development';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class ProductService {
   constructor() {
     effect(() => {
@@ -19,19 +17,12 @@ export class ProductService {
 
   private apiUrl = `${environment.apiUrl}/products`;
   http = inject(HttpClient);
-  // async getProducts(): Promise<ProductResponse<IProduct>> {
-  //   return await firstValueFrom(
-  //     this.http.get<ProductResponse<IProduct>>(this.apiUrl)
-  //   );
-  // }
   id = signal<string>('');
-  inStock = signal<boolean | null>(null);
+  sortOrder = signal<'-stock' | 'stock'>('-stock');
 
   getProducts = httpResource<ProductResponse<IProduct>>(() => ({
     url: this.apiUrl,
-    params: this.inStock() === null
-      ? undefined
-      : { inStock: this.inStock()! },
+    params: { sort: this.sortOrder() },
   }));
   // good if i want add more filters
 //   getProducts = httpResource<ProductResponse<IProduct>>(() => {
@@ -54,6 +45,15 @@ export class ProductService {
       )
     );
   }
+
+  recommendedProducts = httpResource<ProductResponse<IProduct>>(() => ({
+    url: this.apiUrl,
+    params: {
+      inStock: true,
+      sort: '-stock',
+      limit: 8,
+    },
+  }));
 
   async getProduct(slug: string): Promise<ProductDetailsResponse> {
     return await firstValueFrom(

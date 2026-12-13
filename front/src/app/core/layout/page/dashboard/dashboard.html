@@ -55,7 +55,7 @@
 
         <a
           class="nav-item"
-          routerLink="/account/orders"
+          routerLink="/orders"
           routerLinkActive="active"
           ariaCurrentWhenActive="page"
         >
@@ -104,7 +104,7 @@
           <span>Preferences</span>
         </a>
 
-        <button class="nav-item" type="button" (click)="auth.logout()" aria-label="Sign out" [routerLink]="'/home'">
+        <button class="nav-item" type="button" (click)="logout()" aria-label="Sign out">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M10 17l5-5-5-5M15 12H3"></path>
             <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
@@ -116,44 +116,126 @@
 
     <section class="account-content" aria-labelledby="personal-info-heading">
       <h2 id="personal-info-heading">Personal information</h2>
-      <form class="profile-form">
-        <label class="form-field">
-          <span>Full name</span>
-          <input type="text" [value]="`${user()?.firstName} ${user()?.lastName}`">
-        </label>
-        <label class="form-field">
-          <span>Email address</span>
-          <input type="email" [value]="user()?.email">
-        </label>
-        <label class="form-field">
-          <span>Phone number</span>
-          <input type="tel" [value]="user()?.phone">
-        </label>
-        <div class="select-row">
+      @if (isLoading()) {
+        <p class="mt-5 text-sm text-slate-500" role="status">Loading your profile...</p>
+      } @else {
+        <form class="profile-form" [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+          <div class="flex items-center gap-4">
+            @if (avatarSrc()) {
+              <img class="size-20 shrink-0 rounded-full object-cover" [src]="avatarSrc()" alt="Profile avatar">
+            } @else {
+              <div class="grid size-20 shrink-0 place-items-center rounded-full bg-[#efeeec] text-2xl font-semibold text-[#293442]" aria-hidden="true">
+                {{ user()?.firstName?.charAt(0) }}{{ user()?.lastName?.charAt(0) }}
+              </div>
+            }
+            <label class="form-field">
+              <span>Profile photo</span>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                (change)="onAvatarSelected($event)"
+                aria-describedby="avatar-help"
+              >
+              <span id="avatar-help" class="text-xs text-slate-500">JPEG, PNG, or WebP; maximum 5 MB.</span>
+            </label>
+          </div>
+          @if (avatarErrorMessage()) {
+            <p class="text-sm text-red-700" role="alert">{{ avatarErrorMessage() }}</p>
+          }
+          <div class="select-row">
+            <label class="form-field">
+              <span>First name</span>
+              <input
+                type="text"
+                formControlName="firstName"
+                autocomplete="given-name"
+                [attr.aria-invalid]="profileForm.controls.firstName.invalid && profileForm.controls.firstName.touched"
+              >
+            </label>
+            <label class="form-field">
+              <span>Last name</span>
+              <input
+                type="text"
+                formControlName="lastName"
+                autocomplete="family-name"
+                [attr.aria-invalid]="profileForm.controls.lastName.invalid && profileForm.controls.lastName.touched"
+              >
+            </label>
+          </div>
           <label class="form-field">
-            <span>Language</span>
-            <select>
-              <option>English</option>
-              <option>العربية</option>
-              <option>Français</option>
-            </select>
+            <span>Email address</span>
+            <input
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              [attr.aria-invalid]="profileForm.controls.email.invalid && profileForm.controls.email.touched"
+            >
           </label>
           <label class="form-field">
-            <span>Currency</span>
-            <select>
-              <option>USD</option>
-              <option>EGP</option>
-              <option>EUR</option>
-            </select>
+            <span>Phone number</span>
+            <input type="tel" formControlName="phone" autocomplete="tel">
           </label>
-        </div>
-        <button class="save-button" type="button">Save changes</button>
-      </form>
+          <div class="select-row">
+            <label class="form-field">
+              <span>Date of birth</span>
+              <input type="date" formControlName="dateOfBirth" [max]="maxDateOfBirth" autocomplete="bday">
+            </label>
+            <label class="form-field">
+              <span>Gender</span>
+              <select formControlName="gender">
+                <option value="">Prefer not to specify</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="non-binary">Non-binary</option>
+                <option value="prefer-not-to-say">Prefer not to say</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="m-0 grid gap-4 border border-[#deddd7] p-[18px]" formGroupName="address">
+            <legend>Address</legend>
+            <label class="form-field">
+              <span>Street</span>
+              <input type="text" formControlName="street" autocomplete="street-address">
+            </label>
+            <div class="select-row">
+              <label class="form-field">
+                <span>City</span>
+                <input type="text" formControlName="city" autocomplete="address-level2">
+              </label>
+              <label class="form-field">
+                <span>State / Province</span>
+                <input type="text" formControlName="state" autocomplete="address-level1">
+              </label>
+            </div>
+            <div class="select-row">
+              <label class="form-field">
+                <span>Postal code</span>
+                <input type="text" formControlName="zip" autocomplete="postal-code">
+              </label>
+              <label class="form-field">
+                <span>Country</span>
+                <input type="text" formControlName="country" autocomplete="country-name">
+              </label>
+            </div>
+          </fieldset>
+
+          @if (errorMessage()) {
+            <p class="text-sm text-red-700" role="alert">{{ errorMessage() }}</p>
+          }
+          @if (successMessage()) {
+            <p class="text-sm text-green-700" role="status">{{ successMessage() }}</p>
+          }
+
+          <button class="save-button" type="submit" [disabled]="isSaving()">
+            {{ isSaving() ? 'Saving...' : 'Save changes' }}
+          </button>
+        </form>
+      }
 
       <section class="account-id" aria-labelledby="account-id-heading">
         <h2 id="account-id-heading">Your iBuy ID</h2>
         <p>Your unique customer identifier</p>
-        <code>IB-AC-10482</code>
+        <code>{{ user()?._id ?? 'Not available' }}</code>
       </section>
     </section>
   </main>

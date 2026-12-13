@@ -1,9 +1,23 @@
 <div class="products-page">
 
-  <div class="page-header">
+  <div class="page-header flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
     <p>PRODUCTS</p>
     <h1>Our Products</h1>
     <span>Browse all available products</span>
+    </div>
+    <label class="flex items-center gap-3 text-sm font-medium text-slate-700" for="stock-sort">
+      Sort by stock
+      <select
+        id="stock-sort"
+        class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+        [value]="productService.sortOrder()"
+        (change)="setSortOrder($event)"
+      >
+        <option value="-stock">Most stock first</option>
+        <option value="stock">Least stock first</option>
+      </select>
+    </label>
   </div>
 
   <div class="products-grid">

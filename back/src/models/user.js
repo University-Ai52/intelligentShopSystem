@@ -12,6 +12,16 @@ const userSchema = new mongoose.Schema(
     role:{type:String,enum:["customer","admin"],default:"customer"},
     isActive:{type:Boolean,default:true},
     phone:{type:String,trim:true},
+    address:{
+        street:{type:String,trim:true},
+        city:{type:String,trim:true},
+        state:{type:String,trim:true},
+        zip:{type:String,trim:true},
+        country:{type:String,trim:true},
+    },
+    dateOfBirth:{type:Date},
+    gender:{type:String,enum:["female","male","prefer-not-to-say"]},
+    avatarUrl:{type:String},
 },
 {timestamps:true}
 );
@@ -28,6 +38,7 @@ userSchema.set("toJSON",{
     transform:(_doc,ret)=>{
         delete ret.password;
         delete ret.__v;
+        ret.avatarUrl = ret.avatarUrl ? "/api/v1/auth/me/avatar" : undefined;
         return ret;
     },
 });

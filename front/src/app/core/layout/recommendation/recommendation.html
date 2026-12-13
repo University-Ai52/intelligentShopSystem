@@ -5,28 +5,58 @@
             class="f-mono text-[11px] font-bold tracking-[0.14em] text-[#2952E3] hover:underline">VIEW ALL →</a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-7">
-        @for (item of products.value()?.data; track $index) {
-
-        <article class="bg-[#F6F5EF] border border-[#D9D6CA] p-[10px] flex flex-col">
-            <div class="bg-[#DEDBD0] h-[150px] flex items-center justify-center">
-                <img [src]="item.images[0]" alt="Product Image" class="max-h-full max-w-full object-contain">
-            </div>
-            <div class="px-1 pt-3 pb-1 flex flex-col flex-1">
-                <h3 class="text-[13.5px] font-semibold">{{ item.name }}</h3>
-                <p class="mt-[6px] text-[11px] text-[#77746A] flex items-center gap-1"><span
-                        class="text-[#D9A441] text-[12px]">★</span> {{ item.rating }} (128)</p>
-                <div class="mt-auto pt-3 flex items-end justify-between">
-                    <span class="f-mono text-[17px] font-bold text-[#2952E3]">${{ item.price.toFixed(2) }}</span>
-                    <span class="f-mono text-[9px] font-bold tracking-[0.12em] text-[#8A877B]" [class.hidden]="item.stock === 0">IN STOCK</span>
-                    <span class="f-mono text-[9px] font-bold tracking-[0.12em] text-[#FF0000]" [class.hidden]="item.stock !== 0">OUT OF STOCK</span>
-                </div>
-                <button
-                    class="mt-3 w-full bg-[#141414] hover:bg-[#2952E3] transition-colors text-white f-mono text-[10.5px] font-bold tracking-[0.18em] py-[10px]"
-                    (click)="cart.addToCart(item._id)" >
-                    ADD TO CART</button>
-            </div>
-        </article>
+    @if (recommendations.isLoading()) {
+        <p class="mt-7 text-sm text-slate-500" role="status">Loading recommendations...</p>
+    } @else if (recommendations.error()) {
+        <p class="mt-7 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+            Recommendations could not be loaded. Please try again later.
+        </p>
+    } @else {
+        <div class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            @for (item of recommendations.value()?.data ?? []; track item._id) {
+                <article class="flex flex-col border border-[#D9D6CA] bg-[#F6F5EF] p-[10px]">
+                    <div class="flex h-[150px] items-center justify-center bg-[#DEDBD0]">
+                        <img
+                            [src]="item.images?.[0] ?? 'assets/placeholder.png'"
+                            [alt]="item.name"
+                            loading="lazy"
+                            class="max-h-full max-w-full object-contain"
+                        >
+                    </div>
+                    <div class="flex flex-1 flex-col px-1 pb-1 pt-3">
+                        <h3 class="text-[13.5px] font-semibold">{{ item.name }}</h3>
+                        <p class="mt-[6px] flex items-center gap-1 text-[11px] text-[#77746A]">
+                            <span class="text-[12px] text-[#D9A441]">★</span>
+                            {{ item.rating }} (128)
+                        </p>
+                        <div class="mt-auto flex items-end justify-between pt-3">
+                            <span class="f-mono text-[17px] font-bold text-[#2952E3]">
+                                ${{ item.price.toFixed(2) }}
+                            </span>
+                            <span
+                                class="f-mono text-[9px] font-bold tracking-[0.12em] text-[#8A877B]"
+                                [class.hidden]="item.stock === 0"
+                            >
+                                IN STOCK
+                            </span>
+                            <span
+                                class="f-mono text-[9px] font-bold tracking-[0.12em] text-red-600"
+                                [class.hidden]="item.stock !== 0"
+                            >
+                                OUT OF STOCK
+                            </span>
+                        </div>
+                        <button
+                            class="f-mono mt-3 w-full bg-[#141414] py-[10px] text-[10.5px] font-bold tracking-[0.18em] text-white transition-colors hover:bg-[#2952E3]"
+                            (click)="cart.addToCart(item._id)"
+                        >
+                            ADD TO CART
+                        </button>
+                    </div>
+                </article>
+            } @empty {
+                <p class="text-sm text-slate-500">No recommended products are available right now.</p>
+            }
+        </div>
     }
-    </div>
 </section>

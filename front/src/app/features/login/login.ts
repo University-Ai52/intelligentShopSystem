@@ -1,9 +1,7 @@
-import { Component, Input, OnInit, inject, input, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
-import { email } from '@angular/forms/signals';
-import { single } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -45,35 +43,22 @@ export class LoginComponent implements OnInit {
     this.passwordError.set('');
     this.loading = true;
     this.authService.login(this.loginData).subscribe({
-      next: () => { this.loading = false; this.successMessage = 'Login successful!'; 
-        this.router.navigate(['/home'])
+      next: () => {
+        this.loading = false; this.successMessage = 'Login successful!';
+        void this.router.navigate(['/home']);
       },
-      // error: (error) => {
-      //   console.log(error)
-      //   this.loading = false;
-      //   this.errorMessage = error?.error?.message ;
-      // }
       error: (error) => {
-        console.log(error.error.message)
         this.loading = false;
         const body = error.error;
 
-        // أخطاء كل حقل: { path: 'email', message: '...' }
         if (Array.isArray(body?.errors)) {
           for (const e of body.errors) {
-            console.log(e)
-            console.log(body.errors)
-            if (e.path == 'email') {
-              this.emailError.set(e.message)
-            }
-            else if (e.path == 'password') {
-              this.passwordError.set(e.message)
-            }
-            console.log(this.emailError())
+            if (e.path === 'email') this.emailError.set(e.message);
+            else if (e.path === 'password') this.passwordError.set(e.message);
           }
         }
 
-        this.errorMessage.set(body.message || (error.status === 0 ? 'Cannot reach the server' : 'Something went wrong'))
+        this.errorMessage.set(body?.message || (error.status === 0 ? 'Cannot reach the server' : 'Something went wrong'));
       }
     });
   }

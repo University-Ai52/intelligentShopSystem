@@ -63,6 +63,10 @@ const getProducts = async (req, res) => {
     }
     else if (req.query.sort === "rating") {
       sort = { rating: 1 };
+    } else if (req.query.sort === "-stock") {
+      sort = { stock: -1, _id: 1 };
+    } else if (req.query.sort === "stock") {
+      sort = { stock: 1, _id: 1 };
     }
 
 
